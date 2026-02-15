@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angry Birds</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="1200" height="600"></canvas>
+        <div id="ui-overlay">
+            <div id="score-board">
+                <span>Score: <span id="score">0</span></span>
+                <span>Birds Left: <span id="birds-left">5</span></span>
+                <span>Level: <span id="level">1</span></span>
+            </div>
+            <div id="message" class="hidden"></div>
+            <button id="restart-btn" class="hidden">Restart Level</button>
+            <button id="next-level-btn" class="hidden">Next Level</button>
+        </div>
+    </div>
+    <script src="physics.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
