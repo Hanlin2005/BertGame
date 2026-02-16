@@ -269,7 +269,7 @@ canvas.addEventListener('mouseup', () => {
 
     if (!dragEnd) return;
 
-    const force = slingshotPos.sub(dragEnd).scale(12);
+    const force = slingshotPos.sub(dragEnd).scale(18);
 
     if (force.length() < 50) {
         currentBird.pos = slingshotPos.clone();
@@ -647,10 +647,10 @@ function drawTrail() {
 function drawAimLine() {
     if (!isDragging || !currentBird) return;
 
-    const force = slingshotPos.sub(currentBird.pos).scale(12);
-    const gravity = new Vec2(0, 980);
-    const mass = currentBird.mass;
-    const dt = 0.03;
+    const force = slingshotPos.sub(currentBird.pos).scale(18);
+    const gravity = 450;
+    const damping = 0.999;
+    const dt = 0.02;
 
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
     ctx.setLineDash([4, 8]);
@@ -664,14 +664,15 @@ function drawAimLine() {
 
     ctx.moveTo(px, py);
 
-    for (let i = 0; i < 30; i++) {
-        vx += gravity.x * dt;
-        vy += gravity.y * dt;
+    for (let i = 0; i < 60; i++) {
+        vy += gravity * dt;
+        vx *= damping;
+        vy *= damping;
         px += vx * dt;
         py += vy * dt;
 
         if (py > world.groundY) break;
-        ctx.lineTo(px, py);
+        if (i % 2 === 0) ctx.lineTo(px, py);
     }
 
     ctx.stroke();

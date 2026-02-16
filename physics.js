@@ -49,11 +49,11 @@ class Body {
         if (this.isStatic || this.destroyed) return;
 
         // Gravity
-        this.acc = this.acc.add(new Vec2(0, 980));
+        this.acc = this.acc.add(new Vec2(0, 450));
 
         // Update velocity
         this.vel = this.vel.add(this.acc.scale(dt));
-        this.vel = this.vel.scale(this.damping);
+        this.vel = this.vel.scale(0.999);
 
         // Update position
         this.pos = this.pos.add(this.vel.scale(dt));
